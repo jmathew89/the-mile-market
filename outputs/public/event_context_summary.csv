@@ -1,17 +1,17 @@
 Sex,CompetitionLevel,VenueType,Competition,Date,N,MeanTimeSec,SDTimeSec,FastestTimeSec,SlowestTimeSec
 Men,Collegiate,Indoor Track,NCAA Division I Indoor Track & Field Championships,2026-03-14,10,239.835,0.735,238.94,241.32
 Men,Elite/Open,Road,New Balance 5th Avenue Mile,2026-09-13,27,231.144,3.92,225.0,242.4
-Men,High School,Outdoor Track,Cape Ann League Championships,2026-05-23,23,305.761,24.859,270.89,367.48
-Men,High School,Outdoor Track,GBL Tri-meet 4 (Chelsea/Lynn Classical/Malden),2026-05-05,5,363.66,41.669,312.3,404.8
-Men,High School,Outdoor Track,Hamilton Wenham vs. Amesbury,2026-04-15,7,304.481,33.95,273.47,366.57
-Men,High School,Outdoor Track,MIAA Division 6 Track & Field Championship,2026-05-30,37,274.338,7.748,261.67,290.61
-Men,High School,Outdoor Track,Mohawk Vs. Frontier And Pioneer,2026-05-18,9,350.542,53.993,285.14,445.76
-Men,High School,Outdoor Track,Sandwich vs. Falmouth vs. Nantucket,2026-05-05,8,346.012,34.064,307.2,403.3
+Men,High School,Outdoor Track,Cape Ann League Championships,2026-05-23,23,305.761,24.859,,
+Men,High School,Outdoor Track,GBL Tri-meet 4 (Chelsea/Lynn Classical/Malden),2026-05-05,5,363.66,41.669,,
+Men,High School,Outdoor Track,Hamilton Wenham vs. Amesbury,2026-04-15,7,304.481,33.95,,
+Men,High School,Outdoor Track,MIAA Division 6 Track & Field Championship,2026-05-30,37,274.338,7.748,,
+Men,High School,Outdoor Track,Mohawk Vs. Frontier And Pioneer,2026-05-18,9,350.542,53.993,,
+Men,High School,Outdoor Track,Sandwich vs. Falmouth vs. Nantucket,2026-05-05,8,346.012,34.064,,
 Women,Collegiate,Indoor Track,NCAA Division I Indoor Track & Field Championships,2026-03-14,10,281.578,2.221,280.06,287.58
 Women,Elite/Open,Road,New Balance 5th Avenue Mile,2026-09-13,23,265.122,6.869,253.8,281.5
-Women,High School,Outdoor Track,Cape Ann League Championships,2026-05-23,24,378.363,33.692,319.24,458.34
-Women,High School,Outdoor Track,GBL Tri-meet 4 (Chelsea/Lynn Classical/Malden),2026-05-05,5,427.24,44.959,360.2,484.0
-Women,High School,Outdoor Track,Hamilton Wenham vs. Amesbury,2026-04-15,7,372.354,31.972,328.53,400.79
-Women,High School,Outdoor Track,MIAA Division 6 Track & Field Championship,2026-05-30,28,324.389,13.032,304.32,346.81
-Women,High School,Outdoor Track,Mohawk Vs. Frontier And Pioneer,2026-05-18,8,405.25,40.177,354.85,463.0
-Women,High School,Outdoor Track,Sandwich vs. Falmouth vs. Nantucket,2026-05-05,5,364.66,44.054,331.0,441.8
+Women,High School,Outdoor Track,Cape Ann League Championships,2026-05-23,24,378.363,33.692,,
+Women,High School,Outdoor Track,GBL Tri-meet 4 (Chelsea/Lynn Classical/Malden),2026-05-05,5,427.24,44.959,,
+Women,High School,Outdoor Track,Hamilton Wenham vs. Amesbury,2026-04-15,7,372.354,31.972,,
+Women,High School,Outdoor Track,MIAA Division 6 Track & Field Championship,2026-05-30,28,324.389,13.032,,
+Women,High School,Outdoor Track,Mohawk Vs. Frontier And Pioneer,2026-05-18,8,405.25,40.177,,
+Women,High School,Outdoor Track,Sandwich vs. Falmouth vs. Nantucket,2026-05-05,5,364.66,44.054,,
