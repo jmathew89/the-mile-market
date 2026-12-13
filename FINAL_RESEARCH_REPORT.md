@@ -82,12 +82,12 @@ The integrated Python pipeline:
 
 The current dataset audit found 236 performance rows across 16 sex-specific event contexts and no exact duplicate performance keys.
 
-Descriptive sample summaries are shown below. They describe the selected samples only and should not be interpreted as direct comparisons of ability across competition levels.
+Descriptive sample summaries are shown below. They describe the selected samples only and should not be interpreted as direct comparisons of ability across competition levels. For the public high-school sample, fastest and slowest individual times are withheld; the original workbook is kept private.
 
 | Competition level | Sex | N | Mean | Median | Fastest | Slowest |
 |---|---|---:|---:|---:|---:|---:|
-| High school outdoor | Men | 89 | 5:04.0 | 4:46.6 | 4:21.7 | 7:25.8 |
-| High school outdoor | Women | 77 | 6:03.3 | 5:53.2 | 5:04.3 | 8:04.0 |
+| High school outdoor | Men | 89 | 5:04.0 | 4:46.6 | Withheld | Withheld |
+| High school outdoor | Women | 77 | 6:03.3 | 5:53.2 | Withheld | Withheld |
 | NCAA indoor final | Men | 10 | 3:59.8 | 3:59.7 | 3:58.9 | 4:01.3 |
 | NCAA indoor final | Women | 10 | 4:41.6 | 4:40.9 | 4:40.1 | 4:47.6 |
 | Elite/open road | Men | 27 | 3:51.1 | 3:51.4 | 3:45.0 | 4:02.4 |
