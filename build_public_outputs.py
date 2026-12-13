@@ -50,7 +50,7 @@ def _write_csv_with_privacy_filter(source: Path, destination: Path) -> None:
                 row["SlowestTimeSec"] = ""
 
     with destination.open("w", newline="", encoding="utf-8") as outfile:
-        writer = csv.DictWriter(outfile, fieldnames=fields, extrasaction="ignore")
+        writer = csv.DictWriter(outfile, fieldnames=fields, extrasaction="ignore", lineterminator="\r\n")
         writer.writeheader()
         writer.writerows(rows)
 
