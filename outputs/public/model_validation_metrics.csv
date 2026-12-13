@@ -1,0 +1,5 @@
+Model,Predictions,MAE_Z,RMSE_Z,MeanError_PredMinusActual_Z
+Bayesian shrinkage,18,0.824289,1.077189,0.138168
+Meet-average baseline,18,0.836173,1.030608,0.014396
+Previous-score baseline,18,0.91537,1.23092,0.579348
+Historical-mean baseline,18,0.892329,1.205807,0.556307

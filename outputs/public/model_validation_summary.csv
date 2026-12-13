@@ -1,0 +1,8 @@
+Metric,Value
+High-school athlete identities,148
+Athletes with one performance,133
+Athletes with repeated performances,15
+Maximum performances per athlete,3
+Held-out subsequent observations,18
+Bayesian 90% predictive interval coverage,0.888889
+Bayesian mean predictive SD (z units),0.943886

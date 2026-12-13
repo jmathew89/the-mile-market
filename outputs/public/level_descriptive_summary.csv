@@ -1,0 +1,7 @@
+CompetitionLevel,Sex,N,MeanTimeSec,MedianTimeSec,FastestTimeSec,SlowestTimeSec
+Collegiate,Men,10,239.835,239.655,238.94,241.32
+Collegiate,Women,10,281.578,280.93,280.06,287.58
+Elite/Open,Men,27,231.144,231.4,225.0,242.4
+Elite/Open,Women,23,265.122,264.8,253.8,281.5
+High School,Men,89,303.996,286.59,261.67,445.76
+High School,Women,77,363.267,353.21,304.32,484.0
