@@ -58,8 +58,27 @@ class PipelineTests(unittest.TestCase):
             private_dir = tmp_path / "private"
             public_dir = tmp_path / "public"
             private_dir.mkdir()
+            public_dir.mkdir()
+
+            (public_dir / "README.md").write_text("Public output index\\n", encoding="utf-8")
+            (public_dir / "combined_performances.csv").write_text(
+                "Athlete,School\\nPrivate Runner,Private School\\n", encoding="utf-8"
+            )
+            stale_dir = public_dir / "stale_private_folder"
+            stale_dir.mkdir()
+            (stale_dir / "private.csv").write_text("private\\n", encoding="utf-8")
+
             for name in PUBLIC_FILES:
-                (private_dir / name).write_text("aggregate\\n", encoding="utf-8")
+                if name in {"event_context_summary.csv", "level_descriptive_summary.csv"}:
+                    (private_dir / name).write_text(
+                        "CompetitionLevel,FastestTimeSec,SlowestTimeSec\\n"
+                        "High School,270.89,445.76\\n"
+                        "Collegiate,238.94,241.32\\n",
+                        encoding="utf-8",
+                    )
+                else:
+                    (private_dir / name).write_text("aggregate\\n", encoding="utf-8")
+
             (private_dir / "combined_performances.csv").write_text(
                 "Athlete,School\\nPrivate Runner,Private School\\n", encoding="utf-8"
             )
@@ -69,9 +88,24 @@ class PipelineTests(unittest.TestCase):
 
             copied = build_public_outputs(private_dir, public_dir)
             self.assertEqual(set(copied), set(PUBLIC_FILES))
-            self.assertEqual({p.name for p in public_dir.iterdir()}, set(PUBLIC_FILES))
+            self.assertEqual(
+                {p.name for p in public_dir.iterdir()},
+                set(PUBLIC_FILES) | {"README.md"},
+            )
+            self.assertTrue((public_dir / "README.md").is_file())
             self.assertFalse((public_dir / "combined_performances.csv").exists())
+            self.assertFalse((public_dir / "stale_private_folder").exists())
             self.assertFalse((public_dir / "high_school_fair_estimates.csv").exists())
+
+            for name in ("event_context_summary.csv", "level_descriptive_summary.csv"):
+                with (public_dir / name).open(newline="", encoding="utf-8") as f:
+                    rows = list(csv.DictReader(f))
+                high_school = next(row for row in rows if row["CompetitionLevel"] == "High School")
+                collegiate = next(row for row in rows if row["CompetitionLevel"] == "Collegiate")
+                self.assertEqual(high_school["FastestTimeSec"], "")
+                self.assertEqual(high_school["SlowestTimeSec"], "")
+                self.assertEqual(collegiate["FastestTimeSec"], "238.94")
+                self.assertEqual(collegiate["SlowestTimeSec"], "241.32")
 
     def test_pipeline_writes_local_outputs(self):
         with tempfile.TemporaryDirectory() as tmp:
