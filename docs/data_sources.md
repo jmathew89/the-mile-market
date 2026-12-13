@@ -8,7 +8,7 @@
 - Sample: 166 performances across six Massachusetts meet contexts, 89 boys and 77 girls.
 - The original workbook is held locally by the researcher at `data/private/high_school_2026.xlsx` and is not part of the public repository because it contains identifiable school-age athlete records.
 - The first workbook sheet is mapped to boys/men and the second to girls/women. The source workbook did not retain individual result URLs or result-status fields, so row-level provenance cannot be reconstructed from the workbook alone.
-- Aggregate summaries calculated from the actual workbook are included in `outputs/public/`.
+- Aggregate summaries calculated from the actual workbook are included in `outputs/public/`. Public summary tables withhold the fastest and slowest high-school times within each group.
 
 ## Collegiate
 
