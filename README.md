@@ -52,7 +52,7 @@ The finance component is conceptual. The athletic data do not contain financial 
 └── requirements.txt
 ```
 
-The public output folder contains event-level, competition-level, and model-level summaries. It does not contain individual high-school records, athlete names, or per-athlete estimates. These aggregate files are precomputed from the private source workbook. A reader can inspect the code and published results without the workbook, but cannot independently regenerate the high-school estimates from this public repository alone.
+The public output folder contains event-level, competition-level, and model-level summaries. It does not contain individual high-school records, athlete names, or per-athlete estimates. The public-output builder also withholds the fastest and slowest individual high-school times from summary tables and removes stale unapproved files. These aggregate files are precomputed from the private source workbook. A reader can inspect the code and published results without the workbook, but cannot independently regenerate the high-school estimates from this public repository alone.
 
 ## Reproduce the analysis locally
 
