@@ -60,30 +60,30 @@ class PipelineTests(unittest.TestCase):
             private_dir.mkdir()
             public_dir.mkdir()
 
-            (public_dir / "README.md").write_text("Public output index\\n", encoding="utf-8")
+            (public_dir / "README.md").write_text("Public output index\n", encoding="utf-8")
             (public_dir / "combined_performances.csv").write_text(
-                "Athlete,School\\nPrivate Runner,Private School\\n", encoding="utf-8"
+                "Athlete,School\nPrivate Runner,Private School\n", encoding="utf-8"
             )
             stale_dir = public_dir / "stale_private_folder"
             stale_dir.mkdir()
-            (stale_dir / "private.csv").write_text("private\\n", encoding="utf-8")
+            (stale_dir / "private.csv").write_text("private\n", encoding="utf-8")
 
             for name in PUBLIC_FILES:
                 if name in {"event_context_summary.csv", "level_descriptive_summary.csv"}:
                     (private_dir / name).write_text(
-                        "CompetitionLevel,FastestTimeSec,SlowestTimeSec\\n"
-                        "High School,270.89,445.76\\n"
-                        "Collegiate,238.94,241.32\\n",
+                        "CompetitionLevel,FastestTimeSec,SlowestTimeSec\n"
+                        "High School,270.89,445.76\n"
+                        "Collegiate,238.94,241.32\n",
                         encoding="utf-8",
                     )
                 else:
-                    (private_dir / name).write_text("aggregate\\n", encoding="utf-8")
+                    (private_dir / name).write_text("aggregate\n", encoding="utf-8")
 
             (private_dir / "combined_performances.csv").write_text(
-                "Athlete,School\\nPrivate Runner,Private School\\n", encoding="utf-8"
+                "Athlete,School\nPrivate Runner,Private School\n", encoding="utf-8"
             )
             (private_dir / "high_school_fair_estimates.csv").write_text(
-                "Athlete,BayesianEstimateZ\\nPrivate Runner,0.5\\n", encoding="utf-8"
+                "Athlete,BayesianEstimateZ\nPrivate Runner,0.5\n", encoding="utf-8"
             )
 
             copied = build_public_outputs(private_dir, public_dir)
