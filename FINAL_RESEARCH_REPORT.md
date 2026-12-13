@@ -2,7 +2,7 @@
 ## Quantitative analysis of competitive mile performance
 
 **Final project report**  
-**Prepared:** December 12, 2026  
+**Prepared:** December 13, 2026  
 **Project scope:** 2026 high-school outdoor track, NCAA Division I indoor track, and elite/open road-mile results
 
 ---
@@ -44,7 +44,7 @@ The combined file contains 218 athlete identity records when identities are coun
 
 ### 2.2 High-school data
 
-The high-school dataset contains 166 performances from six Massachusetts outdoor meets in 2026: 89 boys' and 77 girls' results. The project author manually collected these results from Athletic.net. The workbook does not preserve an individual source URL or an official-status field for each row. Consequently, the dataset's Athletic.net provenance is documented at the dataset level, but row-by-row source auditing cannot be reconstructed from the workbook alone. The workbook also contains six school labels that are visibly truncated with ellipses (five instances of `Essex North Shore Agriculture...` and one `Advanced Math &amp; Science Acade...`). These labels have not been guessed or silently expanded; they should be corrected from the original results before relying on school-based matching.
+The high-school dataset contains 166 performances from six Massachusetts outdoor meets in 2026: 89 boys' and 77 girls' results. The project author manually collected these results from Athletic.net. The workbook does not preserve an individual source URL or an official-status field for each row. Consequently, the dataset's Athletic.net provenance is documented at the dataset level, but row-by-row source auditing cannot be reconstructed from the workbook alone. The workbook also contains six school labels that are visibly truncated with ellipses (five instances of `Essex North Shore Agriculture...` and one `Advanced Math &amp; Science Acade...`). These labels have not been guessed or silently expanded. An audit found that all six entries are single-observation records; none belongs to the 15 repeated-athlete histories used in the Bayesian model. Their truncation therefore does not affect the current repeated-history estimates, although it prevents reliable school-level matching.
 
 The high-school sample is a selected collection of six meets, not a representative sample of all Massachusetts high-school runners.
 
@@ -201,7 +201,7 @@ Inventory risk is exposure from holding a position while its value changes. Adve
 2. **Selected meet fields:** the six high-school meets are not a representative sample of Massachusetts runners. The championship field is particularly selective.
 3. **Small event contexts:** several high-school fields contain only five to nine results, making their means, standard deviations, and z-scores sensitive to individual performances.
 4. **No environmental covariates:** the workbook does not include weather, track surface, wind, race tactics, or other conditions that may affect performance.
-5. **Incomplete row-level provenance:** high-school results were manually collected from Athletic.net, but the workbook does not retain individual result URLs or result-status fields. Six school labels are visibly truncated with ellipses and should be confirmed from the source before school-based matching.
+5. **Incomplete row-level provenance:** high-school results were manually collected from Athletic.net, but the workbook does not retain individual result URLs or result-status fields. Six school labels are visibly truncated with ellipses. All six affected entries are single-observation records and are not part of the repeated-athlete histories used in the model, but the labels would need source confirmation before any school-level analysis.
 6. **Model assumptions:** the normal-normal shrinkage model assumes a common prior and observation variance across the pooled high-school sample. It uses estimated plug-in variance parameters and omits uncertainty in those parameters.
 7. **Limited validation:** the 18 validation targets come from only 15 athletes and are not independent. The test is about subsequent relative scores, not absolute time forecasts.
 8. **Different competition settings:** NCAA indoor and elite road-mile results are descriptive comparison samples only. They are not used to train the high-school model, and raw times across the three settings are not directly interchangeable.
@@ -217,7 +217,7 @@ The project is best presented as an exploratory quantitative research project wi
 
 ## 9. Reproducibility and public data boundary
 
-The analysis pipeline is included in `run_mile_market.py` and `evaluate_model.py`. The original high-school workbook is kept locally by the researcher and is not distributed in this repository. To rerun the full analysis, place that two-sheet workbook at `data/private/high_school_2026.xlsx` or pass its path using `--workbook`.
+The analysis pipeline is included in `run_mile_market.py`, `evaluate_model.py`, and `build_public_outputs.py`. The original high-school workbook is kept locally by the researcher and is not distributed in this repository. To rerun the full analysis, place that two-sheet workbook at `data/private/high_school_2026.xlsx` or pass its path using `--workbook`.
 
 Install dependencies and run the self-contained tests:
 
@@ -230,9 +230,10 @@ Run the full analysis locally:
 
 ```bash
 python run_mile_market.py
+python build_public_outputs.py
 ```
 
-The pipeline writes row-level records and athlete-level estimates to `outputs/private/`, which is excluded from Git. The repository's `outputs/public/` directory contains only aggregated tables and summaries computed from the actual research data. It does not disclose individual high-school performances or per-athlete estimates.
+The first command writes row-level records and athlete-level estimates to `outputs/private/`, which is excluded from Git. The second exports an allowlisted set of aggregate outputs to `outputs/public/`, removes stale unapproved files, and withholds fastest and slowest individual high-school times from public summary tables. The repository contains actual aggregate findings computed from the research data, but the original high-school workbook is required to regenerate them.
 
 ## 10. Source references
 
