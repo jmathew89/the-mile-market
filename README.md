@@ -70,7 +70,7 @@ python run_mile_market.py
 python build_public_outputs.py
 ```
 
-The first command writes the full analysis, including row-level records and athlete-level estimates, to the Git-ignored `outputs/private/` directory. The second command copies only a fixed allowlist of aggregate tables and reports into `outputs/public/`. It does not copy individual high-school records. Do not add row-level files to the allowlist in `build_public_outputs.py`.
+The first command writes the full analysis, including row-level records and athlete-level estimates, to the Git-ignored `outputs/private/` directory. The second copies only approved aggregate tables and reports into `outputs/public/`. It does not copy individual high-school results. Do not add row-level files to the allowlist in `build_public_outputs.py`.
 
 Or specify paths explicitly:
 
