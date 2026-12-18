@@ -184,20 +184,20 @@ def evaluate(scores_path: Path, output_dir: Path = OUT) -> dict:
     historical = metric_map["Historical-mean baseline"]
     mae_improvement = (1 - float(bayes["MAE_Z"]) / float(zero["MAE_Z"])) * 100 if float(zero["MAE_Z"]) else 0.0
 
-    report = f"""# Preliminary out-of-sample evaluation
+    report = f"""# Testing the model on later results
 
 ## Purpose
 
-This evaluation tests whether the athlete-level Bayesian shrinkage estimate predicts a held-out athlete's next **meet-relative z-score** better than simple baselines. It does not test absolute mile-time forecasting, race-winning probabilities, or financial-market performance.
+This test checks whether the Bayesian estimate does a better job than simple baselines at predicting an athlete's next **meet-relative z-score**. It does not predict absolute mile times, race-winning probabilities, or financial-market results.
 
 ## Validation design
 
 - The unit held out is the athlete identity `(sex, athlete, team)`.
-- For each of the {repeated_count} athletes with repeated results, all of that athlete's rows are excluded when estimating the population variance parameters.
-- The athlete's first result initializes their individual posterior; each later result is predicted using only that athlete's earlier relative scores.
-- There are {len(predictions)} held-out subsequent observations from {repeated_count} athletes.
-- Benchmarks are a prediction of zero (the event-field mean), the previous relative score, and the athlete's historical mean.
-- The 90% predictive interval uses the plug-in training-fold variances and a normal predictive approximation.
+- For each of the {repeated_count} athletes with multiple results, all of that athlete's results are left out when estimating the model's variance parameters.
+- The athlete's first result is used to start the estimate. Each later result is predicted using only that athlete's earlier relative scores.
+- The test covers {len(predictions)} later results from {repeated_count} athletes.
+- The comparisons are a prediction of zero (the event average), the athlete's previous score, and the athlete's average of earlier scores.
+- The 90% prediction interval uses the variance estimates from the training data and a normal-distribution approximation.
 
 ## Results
 
@@ -208,21 +208,21 @@ This evaluation tests whether the athlete-level Bayesian shrinkage estimate pred
 | Previous-score baseline | {persistence['Predictions']} | {float(persistence['MAE_Z']):.3f} | {float(persistence['RMSE_Z']):.3f} | {float(persistence['MeanError_PredMinusActual_Z']):+.3f} |
 | Historical-mean baseline | {historical['Predictions']} | {float(historical['MAE_Z']):.3f} | {float(historical['RMSE_Z']):.3f} | {float(historical['MeanError_PredMinusActual_Z']):+.3f} |
 
-The Bayesian model's MAE is {mae_improvement:.1f}% lower than the event-mean baseline, but its RMSE is {float(bayes['RMSE_Z']) - float(zero['RMSE_Z']):+.3f} z units relative to that baseline. Its 90% predictive interval covers {int(round(interval_coverage * len(predictions)))}/{len(predictions)} held-out observations ({interval_coverage:.1%}).
+The Bayesian model's MAE is {mae_improvement:.1f}% lower than the event-average baseline, but its RMSE is {float(bayes['RMSE_Z']) - float(zero['RMSE_Z']):.3f} z units higher. Its 90% prediction intervals include {int(round(interval_coverage * len(predictions)))} of the {len(predictions)} later results ({interval_coverage:.1%}).
 
 ## Interpretation
 
-The results are **mixed**, not a decisive model win. Shrinkage slightly improves average absolute error compared with predicting the field average, and it performs better than carrying forward the previous score. However, the event-mean baseline has lower RMSE, meaning the Bayesian model makes larger errors on some observations. The historical-mean baseline is also competitive.
+The results are **mixed**. Shrinkage slightly lowers the average absolute error compared with predicting the event average, and it does better than simply using the previous score. However, the event-average baseline has a lower RMSE, which means the Bayesian model makes some larger errors. The historical-average baseline is also competitive.
 
-The sample is very small: {len(predictions)} subsequent observations from {repeated_count} athletes. Several athletes contribute more than one target result, so the 18 observations are not independent. The variance estimates are also method-of-moments plug-in estimates, not a full Bayesian posterior over all model parameters.
+The sample is small: {len(predictions)} later results from {repeated_count} athletes. Some athletes contribute more than one result, so the observations are not independent. The variance values are also simple method-of-moments estimates. The model does not fully account for uncertainty in those values.
 
-## Important target definition
+## What is being predicted
 
-The outcome being evaluated is a z-score calculated from the athlete's actual meet field. It describes how the athlete performed relative to that field after the event. Since the future field's mean and standard deviation are not known before the race, this is a retrospective test of **relative-performance persistence**, not a pre-race forecast of an absolute finishing time.
+The test uses a z-score calculated from the athlete's actual race field. It shows how the athlete performed compared with the other runners in that race. Since the future field's average and standard deviation are not known before the race, this is a test of whether relative performance carries over to later meets. It is not a pre-race prediction of an absolute finishing time.
 
 ## Conclusion
 
-The current model is useful as an exploratory framework for combining noisy relative-performance observations, but this validation does not establish strong predictive superiority. The defensible conclusion is that Bayesian shrinkage is a reasonable way to stabilize estimates, while further repeated athlete histories and genuinely forward-in-time validation would be needed before claiming reliable predictive performance.
+The model is a useful starting point for combining noisy relative-performance results, but this test does not show that it predicts better than the simpler methods. Bayesian shrinkage can help stabilize estimates, but more athletes with repeated results and a test on new races collected later would be needed before claiming reliable predictions.
 """
     (output_dir / "model_validation_report.md").write_text(report, encoding="utf-8")
 
