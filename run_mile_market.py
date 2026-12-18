@@ -290,7 +290,7 @@ def make_outputs(rows: list[dict], summary: list[dict], scored: list[dict],
     for row in rows:
         by_level[row["CompetitionLevel"]].append(row)
     lines = [
-        "# Integrated Mile Market data audit", "",
+        "# The Mile Market data audit", "",
         f"Total performance rows: **{len(rows)}**", "",
         "## Count by competition level", "",
         "| Level | Performances | Athletes (within level) | Events |", "|---|---:|---:|---:|",
@@ -301,14 +301,14 @@ def make_outputs(rows: list[dict], summary: list[dict], scored: list[dict],
         lines.append(f"| {level} | {len(members)} | {len(athletes)} | {len(events)} |")
     lines += [
         "", f"Exact duplicate performance keys: **{duplicate_n}**", "",
-        "## Important comparison limits", "",
+        "## What to keep in mind", "",
         "- High-school observations are outdoor track miles.",
         "- The NCAA sample is the men's and women's Division I indoor mile finals on a banked 200m track.",
         "- The elite/open sample is the New Balance 5th Avenue road mile.",
         "- Raw finishing times across these three settings should not be treated as directly comparable.",
-        "- Relative z-scores are calculated within each sex-specific event field. They are descriptive and do not remove all selection or venue effects.",
-        "- The Bayesian fair-estimate model is fitted to high-school data only. The collegiate and road-mile samples are currently comparison datasets, not model-training data.",
-        "- The current real-data model remains exploratory; it is not a validated future-performance forecasting system.",
+        "- Relative z-scores compare an athlete with the other runners in the same event field. They do not account for every difference in athlete selection or venue conditions.",
+        "- The Bayesian shrinkage model uses only the high-school data. The college and road-mile results are included for comparison, not to train the model.",
+        "- The model is still exploratory. It has not been shown to reliably predict future performances.",
         "",
     ]
     (output_dir / "data_audit.md").write_text("\n".join(lines), encoding="utf-8")
