@@ -1,8 +1,8 @@
 # Main empirical model
 
-The integrated pipeline uses one compact model for the repeated high-school athlete histories. It is exploratory and is not presented as a validated race-time forecasting system.
+The pipeline uses one main model for athletes who have multiple high-school results. It is an exploratory model, not a proven system for predicting race times.
 
-## 1. Put each performance in context
+## 1. Compare each result with its event field
 
 For each sex-specific meet field, calculate:
 
@@ -12,9 +12,9 @@ z_{ij}=\frac{\bar T_j-T_{ij}}{s_j}
 
 where \(T_{ij}\) is athlete \(i\)'s time in meet \(j\), \(\bar T_j\) is that field's mean time, and \(s_j\) is its sample standard deviation. Positive values indicate a faster-than-field-average performance.
 
-This is a relative measure, not an adjustment for track conditions, weather, selection, or competition quality. It should be interpreted within the event context used to calculate it.
+This score puts a result in context, but it does not adjust for weather, track conditions, race tactics, or which athletes entered the meet. It should be interpreted within the event field used to calculate it.
 
-## 2. Shrink noisy observations toward the group mean
+## 2. Pull unusually high or low results toward the average
 
 The model assumes:
 
@@ -32,9 +32,9 @@ m_n=m_{n-1}+K_n(z_n-m_{n-1}),\quad
 v_n=(1-K_n)v_{n-1}.
 \]
 
-The updated estimate is a weighted combination of the previous estimate and the new observation. The weight on new information declines as posterior uncertainty shrinks.
+The new estimate is a weighted average of the previous estimate and the latest result. When the model has become more certain about an athlete, it gives the next result less weight.
 
-## 3. Important limitations
+## 3. Important limits
 
 - Variance parameters are estimated from a small number of repeated high-school athlete histories using a simple method-of-moments calculation.
 - The current model uses plug-in variance estimates rather than jointly estimating all parameters in a fully Bayesian model.
@@ -43,4 +43,4 @@ The updated estimate is a weighted combination of the previous estimate and the 
 - The model's credible intervals are conditional on the estimated variance parameters and model assumptions.
 - No claim of reliable out-of-sample forecasting is made.
 
-The output should be described as an exploratory estimate of typical performance relative to the athlete's observed meet fields, not an absolute finishing-time forecast or a race-winning probability.
+The output should be described as an exploratory estimate of an athlete's typical performance relative to the fields they raced in. It is not an absolute finishing-time prediction or a probability of winning.
