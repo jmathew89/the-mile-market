@@ -1,10 +1,9 @@
 # The Mile Market
 ## Quantitative analysis of competitive mile races
 
-**Final project report**  
-**Prepared:** December 13, 2026  
-Uses 2026 high-school outdoor track, NCAA Division I indoor track, and elite open road-mile results
+**Final project report**  - December 2026
 
+Uses 2026 high-school outdoor track, NCAA Division I indoor track, and elite open road-mile results
 
 The Mile Market is a quantitative research project that uses competitive mile-race results to explore performance estimation, uncertainty, and ideas from quantitative finance. The project combines 166 manually collected Massachusetts high-school outdoor mile results with 20 NCAA Division I indoor championship-final results and 50 elite/open road-mile results, for 236 performances in total.
 
