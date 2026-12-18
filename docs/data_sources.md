@@ -27,7 +27,7 @@
 - The CSV keeps the time text as shown by the source, including the trailing `h` qualifier. The numeric seconds field is parsed from the numeric part, and the qualifier is not reinterpreted.
 - This road-mile sample is kept separate from track-mile results.
 
-## Inclusion and modeling rules
+## How results are selected and used
 
 - Only completed results shown in the cited final result tables are included in the collegiate and elite/open samples. DNS/DNF marks are not included.
 - Relative z-scores are calculated within sex-specific event fields, not across all competition levels together.
@@ -36,4 +36,4 @@
 
 ## Source limitations
 
-The high-school workbook does not save individual Athletic.net result URLs or a result-status field. Some school names are cut off in the workbook. These names are kept as they appear and have not been guessed or filled in. The high-school aggregate analysis does not require these school names for school-level comparisons.
+The high-school workbook does not save individual Athletic.net result URLs or a result-status field. Some school names are cut off in the workbook. These names are kept as they appear and have not been guessed or filled in. The current analysis does not use school names, so these cut-off names do not affect its results.
