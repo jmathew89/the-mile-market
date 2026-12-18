@@ -6,9 +6,9 @@ The pipeline uses one main model for athletes who have multiple high-school resu
 
 For each sex-specific meet field, calculate:
 
-$
+$$
 z_{ij}=\frac{\bar T_j-T_{ij}}{s_j}
-$
+$$
 
 Here, $T_{ij}$ is athlete $i$'s time in event $j$, $\bar T_j$ is the field's average time, and $s_j$ is the field's sample standard deviation. A positive score means the athlete ran faster than the field average.
 
@@ -18,19 +18,19 @@ This score puts a result in context, but it does not adjust for weather, track c
 
 The model assumes:
 
-$
+$$
 \theta_i\sim N(0,\tau^2),\qquad z_{ij}\mid\theta_i\sim N(\theta_i,\sigma^2)
-$
+$$
 
 Here, $\theta_i$ represents the athlete's underlying typical performance relative to the field. The parameter $\tau$ describes how much athletes differ from one another, while $\sigma$ describes how much an athlete's results vary from race to race.
 
 Using the estimated values of $\tau^2$ and $\sigma^2$, the model updates its estimate as follows:
 
-$
+$$
 K_n=\frac{v_{n-1}}{v_{n-1}+\sigma^2},\quad
 m_n=m_{n-1}+K_n(z_n-m_{n-1}),\quad
 v_n=(1-K_n)v_{n-1}.
-$
+$$
 
 The new estimate is a weighted average of the previous estimate and the latest result. When the model has become more certain about an athlete, it gives the next result less weight.
 
