@@ -95,9 +95,9 @@ The table below summarizes the selected samples. These numbers describe the data
 
 For athlete $i$ in event field $j$, the model calculates:
 
-$
+$$
 z_{ij}=\frac{\bar T_j-T_{ij}}{s_j}
-$
+$$
 
 Here, $T_{ij}$ is the athlete's finishing time, $\bar T_j$ is the mean time for that sex-specific event, and $s_j$ is the event's sample standard deviation. A positive score means the athlete ran faster than the field average.
 
@@ -107,19 +107,19 @@ This score puts each result in the context of its own field. It does not account
 
 The model assumes:
 
-$
+$$
 \theta_i\sim N(0,\tau^2),\qquad z_{ij}\mid\theta_i\sim N(\theta_i,\sigma^2)
-$
+$$
 
 In this model, $\theta_i$ represents an athlete's underlying typical performance relative to the field. The prior is centered at the field average. The observation model allows an athlete's result to vary from race to race around that typical level.
 
 Using the estimated variance parameters, the model updates an athlete's estimate as follows:
 
-$
+$$
 K_n=\frac{v_{n-1}}{v_{n-1}+\sigma^2},\qquad
 m_n=m_{n-1}+K_n(z_n-m_{n-1}),\qquad
 v_n=(1-K_n)v_{n-1}.
-$
+$$
 
 The updated estimate combines the previous estimate with the new result. When the model is already more certain about an athlete, it gives the next result less weight. This helps keep one unusually good or bad race from changing the estimate too much.
 
