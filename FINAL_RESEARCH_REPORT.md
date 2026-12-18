@@ -93,13 +93,13 @@ The table below summarizes the selected samples. These numbers describe the data
 
 ### 4.1 Comparing a result with its field
 
-For athlete \(i\) in event field \(j\), the model calculates:
+For athlete $i$ in event field $j$, the model calculates:
 
-\[
+$
 z_{ij}=\frac{\bar T_j-T_{ij}}{s_j}
-\]
+$
 
-Here, \(T_{ij}\) is the athlete's finishing time, \(\bar T_j\) is the mean time for that sex-specific event, and \(s_j\) is the event's sample standard deviation. A positive score means the athlete ran faster than the field average.
+Here, $T_{ij}$ is the athlete's finishing time, $\bar T_j$ is the mean time for that sex-specific event, and $s_j$ is the event's sample standard deviation. A positive score means the athlete ran faster than the field average.
 
 This score puts each result in the context of its own field. It does not account for weather, track conditions, race tactics, or why certain athletes entered a particular meet. High-school field sizes range from five to 37, so scores from smaller fields may be less stable.
 
@@ -107,19 +107,19 @@ This score puts each result in the context of its own field. It does not account
 
 The model assumes:
 
-\[
+$
 \theta_i\sim N(0,\tau^2),\qquad z_{ij}\mid\theta_i\sim N(\theta_i,\sigma^2)
-\]
+$
 
-In this model, \(\theta_i\) represents an athlete's underlying typical performance relative to the field. The prior is centered at the field average. The observation model allows an athlete's result to vary from race to race around that typical level.
+In this model, $\theta_i$ represents an athlete's underlying typical performance relative to the field. The prior is centered at the field average. The observation model allows an athlete's result to vary from race to race around that typical level.
 
 Using the estimated variance parameters, the model updates an athlete's estimate as follows:
 
-\[
+$
 K_n=\frac{v_{n-1}}{v_{n-1}+\sigma^2},\qquad
 m_n=m_{n-1}+K_n(z_n-m_{n-1}),\qquad
 v_n=(1-K_n)v_{n-1}.
-\]
+$
 
 The updated estimate combines the previous estimate with the new result. When the model is already more certain about an athlete, it gives the next result less weight. This helps keep one unusually good or bad race from changing the estimate too much.
 
@@ -129,9 +129,9 @@ The high-school model produced these estimates:
 
 | Parameter | Estimate |
 |---|---:|
-| Within-athlete observation SD, \(\sigma\) | 0.871 z units |
-| Between-athlete SD, \(\tau\) | 0.413 z units |
-| Within-athlete degrees of freedom used for \(\sigma^2\) | 18 |
+| Within-athlete observation SD, $\sigma$ | 0.871 z units |
+| Between-athlete SD, $\tau$ | 0.413 z units |
+| Within-athlete degrees of freedom used for $\sigma^2$ | 18 |
 | High-school athletes | 148 |
 | Athletes with repeated results | 15 |
 
@@ -148,7 +148,7 @@ The model was tested using a leave-one-athlete-out approach on the 15 high-schoo
 This gave us 18 later results from 15 athletes. We compared four approaches:
 
 - **Bayesian shrinkage:** posterior mean after the athlete's earlier relative-performance observations;
-- **Event-mean baseline:** predict \(z=0\), the event-field average;
+- **Event-mean baseline:** predict $z=0$, the event-field average;
 - **Previous-score baseline:** carry forward the athlete's most recent relative score; and
 - **Historical-mean baseline:** predict using the athlete's average prior relative score.
 
