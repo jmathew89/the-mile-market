@@ -99,7 +99,7 @@ For athlete \(i\) in event field \(j\), the model calculates:
 z_{ij}=\frac{\bar T_j-T_{ij}}{s_j}
 \]
 
-where \(T_{ij}\) is the athlete's finishing time, \(\bar T_j\) is the mean time in that sex-specific event field, and \(s_j\) is the field's sample standard deviation. A positive score indicates a faster-than-field-average performance.
+Here, \(T_{ij}\) is the athlete's finishing time, \(\bar T_j\) is the mean time for that sex-specific event, and \(s_j\) is the event's sample standard deviation. A positive score means the athlete ran faster than the field average.
 
 This score puts each result in the context of its own field. It does not account for weather, track conditions, race tactics, or why certain athletes entered a particular meet. High-school field sizes range from five to 37, so scores from smaller fields may be less stable.
 
@@ -111,7 +111,7 @@ The model assumes:
 \theta_i\sim N(0,\tau^2),\qquad z_{ij}\mid\theta_i\sim N(\theta_i,\sigma^2)
 \]
 
-Here, \(\theta_i\) represents an athlete's latent typical relative performance. The prior is centered at the event-field average, while the observation model allows individual race results to vary around the athlete's latent level.
+In this model, \(\theta_i\) represents an athlete's underlying typical performance relative to the field. The prior is centered at the field average. The observation model allows an athlete's result to vary from race to race around that typical level.
 
 Using the estimated variance parameters, the model updates an athlete's estimate as follows:
 
