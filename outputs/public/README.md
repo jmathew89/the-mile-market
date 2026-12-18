@@ -1,6 +1,6 @@
 # Public aggregate outputs
 
-These files are real, aggregate results calculated from the project's source workbook and sourced comparison datasets. They are not synthetic demonstrations.
+These files contain real summary results calculated from the project's source workbook and comparison datasets. They are not made-up examples.
 
 - `event_context_summary.csv`: one row per sex-specific competition context, with counts and time summaries.
 - `level_descriptive_summary.csv`: aggregate summaries by competition level and sex.
@@ -10,4 +10,4 @@ These files are real, aggregate results calculated from the project's source wor
 - `data_audit.md`: aggregate dataset audit.
 - `model_validation_report.md`: aggregate validation design and interpretation.
 
-No individual high-school records, names, or athlete-level predictions are included. Fastest and slowest times are withheld for high-school groups to avoid publishing individual results from small meet fields. The exporter preserves this rule and removes stale, unapproved files from the public output folder.
+The public files do not include individual high-school results, names, or athlete-level predictions. The fastest and slowest times are hidden for high-school groups to avoid publishing individual results from small meet fields. The export script keeps this rule in place and removes older files that are not approved for publication.
