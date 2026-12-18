@@ -34,6 +34,6 @@
 - The athlete-level Bayesian shrinkage model uses only the high-school data. NCAA and elite/open results are comparison samples, not training data for the model.
 - Raw times are not directly compared across outdoor high-school track, indoor collegiate track, and elite road races without a separate adjustment model.
 
-## Provenance limitations
+## Source limitations
 
-The high-school workbook did not preserve individual Athletic.net result URLs or a result-status field. Some school labels are visibly truncated in the workbook. Those labels are retained as supplied and are not guessed or expanded. The high-school aggregate findings do not require using those labels for school-level analysis.
+The high-school workbook does not save individual Athletic.net result URLs or a result-status field. Some school names are cut off in the workbook. These names are kept as they appear and have not been guessed or filled in. The high-school aggregate analysis does not require these school names for school-level comparisons.
