@@ -2,23 +2,22 @@
 
 ## High school
 
-- Source: Athletic.net, manually collected by the project author.
+- Source: Athletic.net, manually collected by Jonah Mathew.
 - Season: 2026 outdoor.
-- Events: boys' and girls' 1 Mile.
-- Sample: 166 performances across six Massachusetts meet contexts, 89 boys and 77 girls.
-- The original workbook is held locally by the researcher at `data/private/high_school_2026.xlsx` and is not part of the public repository because it contains identifiable school-age athlete records.
-- The first workbook sheet is mapped to boys/men and the second to girls/women. The source workbook did not retain individual result URLs or result-status fields, so row-level provenance cannot be reconstructed from the workbook alone. Six records have truncated school labels; all six are single-observation entries and none is part of the repeated-athlete histories used in the Bayesian model.
+- Events: boys' and girls' 1 Mile (not considered 1600m)
+- Sample: 166 performances across six Massachusetts meets, 89 boys and 77 girls.
+- The original data set is held locally by Jonah Mathew and will not be publicly shared because these are high-school athletes. 
 - Aggregate summaries calculated from the actual workbook are included in `outputs/public/`. Public summary tables withhold the fastest and slowest high-school times within each group.
 
 ## Collegiate
 
-- Sample: NCAA Division I Indoor Track & Field Championships, men's and women's mile finals, March 14, 2026.
+- Sample: NCAA Division I Indoor Track & Field Championships, men's and women's mile finals, on March 14, 2026.
 - Venue: Arkansas-Randal Tyson Track Center, Fayetteville, Arkansas, indoor track.
 - Source: Flash Results' official NCAA championship timing/results pages.
 - Men's results: https://flashresults.ncaa.com/Indoor/2026/005-2-01.htm
 - Women's results: https://flashresults.ncaa.com/Indoor/2026/021-2-01.htm
 - Sample size: 10 men and 10 women, the top ten finishers in each final.
-- The supplied CSV preserves names, teams, class years, places, and finishing times as displayed in the public results. This championship-final sample is not representative of all collegiate runners.
+- Because of nonrandom sampling, this sample is not representative of all collegiate runners.
 
 ## Elite/open road-mile sample
 
