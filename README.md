@@ -22,9 +22,9 @@ The full dataset has 236 performances across 16 sex-specific event contexts. Hig
 
 For the high-school data, each result is compared with its own event field:
 
-\[
+$
 z_{ij}=\frac{\bar T_j-T_{ij}}{s_j}
-\]
+$
 
 A Normal-Normal empirical-Bayes model then pulls repeated results toward the event-field average. The estimated observation SD is **0.871 z units**, and the estimated between-athlete SD is **0.413 z units**. These are exploratory estimates based on only 15 athletes with repeated results.
 
