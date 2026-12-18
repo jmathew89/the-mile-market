@@ -18,6 +18,6 @@ A bid-ask spread is the difference between the price a buyer is willing to pay a
 
 Inventory risk is the risk that the value of an asset held by a market maker will change. Adverse selection is the risk of trading with someone who has better information. Both can affect the compensation a liquidity provider requires. The project's numerical spread examples are hypothetical and do not come from race results.
 
-## Scope discipline
+## What this project does and does not test
 
 The finance section explains the mathematical connection between estimation, uncertainty, and new information. The code analyzes athletic performance data. It does not model real financial markets or place trades.
