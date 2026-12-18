@@ -3,7 +3,7 @@
 
 **Final project report**  - December 2026
 
-Uses 2026 high-school outdoor track, NCAA Division I indoor track, and elite open road-mile results
+Uses 2026 results from high-school outdoor track, NCAA Division I indoor track, and an elite open road mile
 
 The Mile Market uses competitive mile-race results to explore how statistical models can estimate performance, account for uncertainty, and update estimates when new results come in. The dataset includes 166 Massachusetts high-school outdoor mile results, 20 NCAA Division I indoor championship-final results, and 50 elite/open road-mile results, for 236 performances in total.
 
@@ -197,15 +197,15 @@ Inventory risk is the risk that the value of something a market maker holds will
 2. **Selected meet fields:** the six high-school meets are not a representative sample of Massachusetts runners. The championship field is particularly selective.
 3. **Small event contexts:** several high-school fields contain only five to nine results, making their means, standard deviations, and z-scores sensitive to individual performances.
 4. **No environmental covariates:** the workbook does not include weather, track surface, wind, race tactics, or other conditions that may affect performance.
-5. **Incomplete row-level provenance:** high-school results were manually collected from Athletic.net, but the workbook does not retain individual result URLs or result-status fields. Six school labels are visibly truncated with ellipses. All six affected entries are single-observation records and are not part of the repeated-athlete histories used in the model, but the labels would need source confirmation before any school-level analysis.
-6. **Model assumptions:** the normal-normal shrinkage model assumes a common prior and observation variance across the pooled high-school sample. It uses estimated plug-in variance parameters and omits uncertainty in those parameters.
+5. **Missing source details:** high-school results were manually collected from Athletic.net, but the workbook does not save individual result URLs or result-status fields. Six school names are cut off. All six entries have only one result and are not part of the repeated-athlete histories used in the model. The names would need to be checked before doing any school-level analysis.
+6. **Model assumptions:** the Normal-Normal shrinkage model uses the same prior and observation variance across the high-school sample. It uses estimated variance values, and the model does not fully account for uncertainty in those estimates.
 7. **Limited validation:** the 18 validation targets come from only 15 athletes and are not independent. The test is about subsequent relative scores, not absolute time forecasts.
 8. **Different competition settings:** NCAA indoor and elite road-mile results are descriptive comparison samples only. They are not used to train the high-school model, and raw times across the three settings are not directly interchangeable.
-9. **No financial-market dataset:** the project does not contain market prices, order books, transactions, or positions. Market microstructure conclusions are conceptual rather than empirically estimated.
+9. **No financial data:** the project does not contain market prices, order books, transactions, or positions. The finance discussion explains market concepts but does not measure them.
 
 ## 8. Conclusion
 
-The Mile Market combines real athletic performance data with statistical estimation and quantitative-finance ideas. Its main empirical contribution is a reproducible pipeline that standardizes mile results within their event fields and applies Bayesian shrinkage to estimate typical relative performance. The project also makes the limitations of that estimate visible through comparison with simple baselines and a small leave-one-athlete-out evaluation.
+The Mile Market uses real race results to explore statistical estimation and ideas from quantitative finance. Its main analysis compares mile results within each event field and uses Bayesian shrinkage to estimate an athlete's typical performance relative to that field. The project also tests the estimate against simple baselines using a small group of athletes with repeated results.
 
 The test does not show that the Bayesian model clearly outperforms simpler approaches. That is an important part of the result: a model should be judged by how it performs against basic alternatives, not by how complicated its math is. The finance section explains how uncertainty, new information, and updated estimates relate to fair-value estimation and price discovery. It also makes clear which market concepts cannot be measured using race results alone.
 
@@ -229,9 +229,9 @@ python run_mile_market.py
 python build_public_outputs.py
 ```
 
-The first command writes row-level records and athlete-level estimates to `outputs/private/`, which is excluded from Git. The second exports an allowlisted set of aggregate outputs to `outputs/public/`, removes stale unapproved files, and withholds fastest and slowest individual high-school times from public summary tables. The repository contains actual aggregate findings computed from the research data, but the original high-school workbook is required to regenerate them.
+The first command writes row-level records and athlete-level estimates to `outputs/private/`, which is excluded from Git. The second exports only approved aggregate results to `outputs/public/`, removes older unapproved files, and hides the fastest and slowest individual high-school times in public summary tables. The repository includes real aggregate findings from the research data, but the original high-school workbook is needed to regenerate them.
 
-## 10. Source references
+## 10. Sources
 
 1. Athletic.net: manually collected 2026 Massachusetts high-school outdoor mile results. Individual result URLs were not retained in the workbook.
 2. Flash Results, 2026 NCAA Indoor Championships, Men's 1 Mile Final: https://flashresults.ncaa.com/Indoor/2026/005-2-01.htm
