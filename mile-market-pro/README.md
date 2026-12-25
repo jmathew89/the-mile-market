@@ -1,6 +1,6 @@
 # The Mile Market Pro
 
-A small research project on how recent race results should affect an estimate of a professional miler's current performance.
+A research project on how recent race results should affect an estimate of a professional miler's next performance.
 
 ## Research question
 
@@ -14,17 +14,22 @@ $$
 
 Here, z_t is the runner's latest race-relative score, R_t is the updated estimate, and alpha controls how quickly the estimate reacts to new results.
 
-## Data scope
+## Dataset
 
-The starting source list covers elite or professional road-mile fields at four recurring events from 2024 through 2026: the B.A.A. Invitational Mile, Guardian Mile, USATF 1 Mile Road Championships, and New Balance 5th Avenue Mile.
+The current dataset contains **389 performances across 24 men's and women's race fields**, from 12 meet editions between 2024 and 2026. It covers four recurring U.S. road-mile events:
 
-Only the designated elite or championship mile field is eligible. Open, mass-participation, track-mile, and non-mile results are excluded. Official result pages are listed in data/raw/events.csv.
+- B.A.A. Invitational Mile
+- The Guardian Mile
+- USATF 1 Mile Road Championships / Grand Blue Mile
+- New Balance 5th Avenue Mile, designated elite fields only
 
-The raw results file is not considered complete until every selected field has been transcribed and checked against its official results page. No sample counts or model results are reported yet.
+The starting audit identifies 228 runner IDs, 90 with at least two results and 43 with at least three. IDs are based on normalized names, with verified name variations merged when official birth date and country match. This is a practical matching system, not a universal athlete-ID database, so some unresolved spelling variations may still split the same runner into separate IDs.
+
+The full event list, dates, official result URLs, and expected field sizes are in `data/raw/events.csv`. Collection rules are in `docs/data_collection.md`. The raw result table is stored as a compressed text file (`results.csv.gz.b64`) to keep the repository smaller. The analysis script reads it directly. It preserves each official mark, including suffixes, and stores numeric seconds separately.
 
 ## Main measurement
 
-For each sex-specific race field, the main score will be a time-based z-score:
+For each sex-specific race field, the score is:
 
 $$
 z_{ir} = \frac{\bar T_r - T_{ir}}{s_r}
@@ -34,27 +39,35 @@ Here, T_ir is the runner's time, and T-bar_r and s_r are the mean and sample sta
 
 The target is a later race-relative score, not an absolute pre-race time prediction.
 
-## Evaluation plan
+## Initial evaluation
 
-- Keep every prediction chronological. A result can only use races that happened earlier.
-- Use 2024 results to establish histories.
-- Choose alpha using 2025 predictions only.
-- Evaluate the selected alpha on 2026 predictions.
-- Compare EMA with the most-recent-result and historical-average baselines.
-- Report the number of predictions, MAE, and RMSE. If the EMA does not outperform the baselines, report that result plainly.
+The current chronological test uses 2025 to select alpha and keeps 2026 as the later test year. Predictions are updated after each earlier race date, and results from the same date are not used to predict one another.
 
-The model will use one shared alpha across the combined standardized scores, rather than fitting separate values to small groups.
+The 2025 tuning step selected alpha = 0.6 from a grid of 0.1 to 0.9. On the 2026 test set, the historical-average baseline performed best:
+
+| Method | Predictions | MAE (z) | RMSE (z) |
+|---|---:|---:|---:|
+| Most recent result | 77 | 0.780 | 1.045 |
+| Historical average | 77 | 0.704 | 0.896 |
+| EMA, alpha = 0.6 | 77 | 0.727 | 0.937 |
+
+The EMA did not beat the historical average on the 2026 test set. This is a useful result, not a failure to hide. It suggests that adding more weight to recent races did not improve predictions in this sample. The evaluation is still limited by the small number of events, repeated runners, and the way race-relative scores depend on each field.
+
+Treat all numbers as an initial analysis until the source transcription and athlete matching receive another review.
 
 ## Reproduce
 
 Requires Python 3.10 or newer. The analysis uses the Python standard library.
 
-Run tests from this folder with: python -m unittest discover -s tests -v
+From this folder, run:
 
-Run the analysis after data/raw/results.csv has been fully collected with: python src/analyze.py --results data/raw/results.csv --events data/raw/events.csv --output-dir outputs
+```bash
+python -m unittest discover -s tests -v
+python src/analyze.py --results data/raw/results.csv.gz.b64 --events data/raw/events.csv --output-dir outputs
+```
 
-The blank data schema is in data/templates/results_template.csv.
+The output files are `outputs/data_audit.md`, `outputs/alpha_tuning_2025.csv`, and `outputs/model_metrics.csv`. The analysis checks duplicate athletes and places, time consistency, field sizes, and consecutive placings against the event registry.
 
-## Important limits
+## Limits
 
-This is a small observational sample of elite road-mile races, not all professional milers. Runners choose which meets to enter, event fields differ, and race-relative scores still depend on the field. Results across years do not form a controlled experiment. The project tests a narrow forecasting question and does not claim to measure financial-market behavior.
+This is a small observational sample of elite road-mile races, not all professional milers. Runners choose which meets to enter, event fields differ, and race-relative scores still depend on the field. Only four recurring meets are included. The model tests a narrow forecasting question and does not claim to measure financial-market behavior.
