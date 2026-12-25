@@ -28,10 +28,40 @@ class AnalyzeTests(unittest.TestCase):
              "event_date": "2024-01-01", "place": 1, "z_score": 1.0},
             {"event_id": "B", "sex": "M", "athlete_id": "runner", "year": 2025,
              "event_date": "2025-01-01", "place": 1, "z_score": 0.0},
+            {"event_id": "C", "sex": "M", "athlete_id": "runner", "year": 2025,
+             "event_date": "2025-02-01", "place": 1, "z_score": -1.0},
         ]
         predictions = predict_year(rows, 2025, 0.5)
-        self.assertEqual(predictions["last_result"]["predicted"], [1.0])
-        self.assertEqual(predictions["ema"]["predicted"], [1.0])
+        self.assertEqual(predictions["last_result"]["predicted"], [1.0, 0.0])
+        self.assertEqual(predictions["ema"]["predicted"], [1.0, 0.5])
+
+    def test_expected_field_size_mismatch_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            events_path = root / "events.csv"
+            results_path = root / "results.csv"
+            with events_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(
+                    handle,
+                    fieldnames=["event_id", "event_date", "year", "expected_men_finishers", "expected_women_finishers"],
+                )
+                writer.writeheader()
+                writer.writerow({
+                    "event_id": "A", "event_date": "2024-01-01", "year": "2024",
+                    "expected_men_finishers": "3", "expected_women_finishers": "0",
+                })
+            fields = ["event_id", "sex", "place", "athlete_name", "athlete_id", "mark_text", "time_seconds"]
+            with results_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields)
+                writer.writeheader()
+                for place in (1, 2):
+                    writer.writerow({
+                        "event_id": "A", "sex": "M", "place": place,
+                        "athlete_name": f"Runner {place}", "athlete_id": f"runner {place}",
+                        "mark_text": "4:00.0", "time_seconds": "240.0",
+                    })
+            with self.assertRaisesRegex(ValueError, "expected 3"):
+                load_and_validate(events_path, results_path)
 
     def test_duplicate_athlete_in_event_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -39,18 +69,17 @@ class AnalyzeTests(unittest.TestCase):
             events_path = root / "events.csv"
             results_path = root / "results.csv"
             with events_path.open("w", newline="", encoding="utf-8") as handle:
-                writer = csv.DictWriter(handle, fieldnames=["event_id", "event_date", "year"])
+                writer = csv.DictWriter(writer_handle := handle, fieldnames=["event_id", "event_date", "year"])
                 writer.writeheader()
-                writer.writerow({"event_id": "A", "event_date": "2024-01-01", "year": 2024})
+                writer.writerow({"event_id": "A", "event_date": "2024-01-01", "year": "2024"})
             fields = ["event_id", "sex", "place", "athlete_name", "athlete_id", "country", "mark_text", "time_seconds"]
             with results_path.open("w", newline="", encoding="utf-8") as handle:
                 writer = csv.DictWriter(handle, fieldnames=fields)
                 writer.writeheader()
                 for place in (1, 2):
-                    writer.writerow({
-                        "event_id": "A", "sex": "M", "place": place, "athlete_name": "Runner",
-                        "athlete_id": "runner", "country": "USA", "mark_text": "4:00.0", "time_seconds": "240.0"
-                    })
+                    writer.writerow({"event_id": "A", "sex": "M", "place": place,
+                                     "athlete_name": "Runner", "athlete_id": "runner", "country": "USA",
+                                     "mark_text": "4:00.0", "time_seconds": "240.0"})
             with self.assertRaisesRegex(ValueError, "Duplicate athlete"):
                 load_and_validate(events_path, results_path)
 
