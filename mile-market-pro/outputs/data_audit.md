@@ -7,6 +7,10 @@
 - Runner IDs after name normalization and verified alias matching: 228
 - Runner IDs with 2+ results: 90
 - Runner IDs with 3+ results: 43
+- Records with a full birth date: 274
+- Records with birth year only: 10
+- Records without a birth date: 105
+- Records with a country code: 302
 - Field count and consecutive place checks: passed
 
 ## Field sizes
