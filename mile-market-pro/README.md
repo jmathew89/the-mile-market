@@ -23,7 +23,7 @@ The current dataset contains **389 performances across 24 men's and women's race
 - USATF 1 Mile Road Championships / Grand Blue Mile
 - New Balance 5th Avenue Mile, designated elite fields only
 
-The starting audit identifies 228 runner IDs, 90 with at least two results and 43 with at least three. IDs are based on normalized names, with verified name variations merged when official birth date and country match. This is a practical matching system, not a universal athlete-ID database, so some unresolved spelling variations may still split the same runner into separate IDs.
+The starting audit identifies 228 runner IDs, 90 with at least two results and 43 with at least three. IDs are based mainly on normalized names, with a verified name variation merged when the full official birth date and country match. Of the 389 result rows, 274 include a full birth date, 10 include only a birth year, 105 have no birth-date value, and 302 include a country code. This is a practical matching system, not a universal athlete-ID database, so some unresolved spelling variations may still split the same runner into separate IDs.
 
 The full event list, dates, official result URLs, and expected field sizes are in `data/raw/events.csv`. Collection rules are in `docs/data_collection.md`. The raw result table is stored as a compressed text file (`results.csv.gz.b64`) to keep the repository smaller. The analysis script reads it directly. It preserves each official mark, including suffixes, and stores numeric seconds separately.
 
