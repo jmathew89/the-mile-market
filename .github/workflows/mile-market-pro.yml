@@ -1,0 +1,27 @@
+name: Mile Market Pro checks
+
+on:
+  push:
+    paths:
+      - "mile-market-pro/**"
+      - ".github/workflows/mile-market-pro.yml"
+  pull_request:
+    paths:
+      - "mile-market-pro/**"
+      - ".github/workflows/mile-market-pro.yml"
+  workflow_dispatch:
+
+jobs:
+  test-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        working-directory: mile-market-pro
+        run: python -m unittest discover -s tests -v
+      - name: Run analysis
+        working-directory: mile-market-pro
+        run: python src/analyze.py --results data/raw/results.csv.gz.b64 --events data/raw/events.csv --output-dir outputs
