@@ -96,7 +96,3 @@ The local output directory contains row-level analysis files, including athlete-
 ## Limitations
 
 The high-school sample is selected, not representative of all Massachusetts runners. Only 15 athletes have repeated results, and none has more than three performances. Some event fields are small, so their means, standard deviations, and relative scores can be affected by individual results. The model uses common variance estimates across the high-school sample. The test looks at later meet-relative z-scores, not predictions of absolute race times before a meet.
-
-## The Mile Market Pro
-
-A separate follow-up project uses professional road-mile results from 2024–2026 to test whether recent performances should receive more weight when estimating a runner's next race-relative result. The initial dataset, code, source registry, and preliminary evaluation are in [`mile-market-pro/`](mile-market-pro/README.md). This is a separate analysis, not an extension of the high-school dataset above.
