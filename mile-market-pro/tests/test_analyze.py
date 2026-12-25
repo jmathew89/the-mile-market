@@ -69,7 +69,7 @@ class AnalyzeTests(unittest.TestCase):
             events_path = root / "events.csv"
             results_path = root / "results.csv"
             with events_path.open("w", newline="", encoding="utf-8") as handle:
-                writer = csv.DictWriter(writer_handle := handle, fieldnames=["event_id", "event_date", "year"])
+                writer = csv.DictWriter(handle, fieldnames=["event_id", "event_date", "year"])
                 writer.writeheader()
                 writer.writerow({"event_id": "A", "event_date": "2024-01-01", "year": "2024"})
             fields = ["event_id", "sex", "place", "athlete_name", "athlete_id", "country", "mark_text", "time_seconds"]
