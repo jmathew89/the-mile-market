@@ -245,6 +245,10 @@ def audit_report(scored: list[dict[str, Any]], events: list[dict[str, str]]) -> 
         counts[(row["sex"], row["athlete_id"])] += 1
     repeaters = sum(count >= 2 for count in counts.values())
     repeated_3 = sum(count >= 3 for count in counts.values())
+    full_birth_dates = sum(len(row.get("birth_date", "")) == 10 for row in scored)
+    birth_year_only = sum(len(row.get("birth_date", "")) == 4 for row in scored)
+    missing_birth_date = sum(not row.get("birth_date", "") for row in scored)
+    country_recorded = sum(bool(row.get("country", "")) for row in scored)
     lines = [
         "# Data audit",
         "",
@@ -255,6 +259,10 @@ def audit_report(scored: list[dict[str, Any]], events: list[dict[str, str]]) -> 
         f"- Runner IDs after name normalization and verified alias matching: {len(athlete_ids)}",
         f"- Runner IDs with 2+ results: {repeaters}",
         f"- Runner IDs with 3+ results: {repeated_3}",
+        f"- Records with a full birth date: {full_birth_dates}",
+        f"- Records with birth year only: {birth_year_only}",
+        f"- Records without a birth date: {missing_birth_date}",
+        f"- Records with a country code: {country_recorded}",
         "- Field count and consecutive place checks: passed",
         "",
         "## Field sizes",
