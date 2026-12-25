@@ -4,7 +4,10 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
+import gzip
+import io
 import math
 import re
 import statistics
@@ -18,6 +21,10 @@ ALPHA_GRID = [round(value / 10, 1) for value in range(1, 10)]
 def read_csv(path: Path) -> list[dict[str, str]]:
     if not path.exists():
         raise FileNotFoundError(f"File not found: {path}")
+    if path.name.endswith(".csv.gz.b64"):
+        compressed = base64.b64decode(path.read_text(encoding="ascii").strip())
+        csv_text = gzip.decompress(compressed).decode("utf-8-sig")
+        return list(csv.DictReader(io.StringIO(csv_text)))
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
 
@@ -43,7 +50,7 @@ def load_and_validate(events_path: Path, results_path: Path) -> tuple[list[dict[
     if len(event_by_id) != len(events):
         raise ValueError("events.csv contains duplicate event_id values")
 
-    required = ["event_id", "sex", "place", "athlete_name", "athlete_id", "country"]
+    required = ["event_id", "sex", "place", "athlete_name", "athlete_id"]
     cleaned: list[dict[str, Any]] = []
     seen_athlete_event: set[tuple[str, str, str]] = set()
     seen_place: set[tuple[str, str, int]] = set()
@@ -72,6 +79,12 @@ def load_and_validate(events_path: Path, results_path: Path) -> tuple[list[dict[
                 time_seconds = float(seconds_text)
             except ValueError as exc:
                 raise ValueError(f"Invalid time_seconds on results.csv line {line_number}") from exc
+            if time_text:
+                parsed_mark = parse_time_text(time_text)
+                if abs(time_seconds - parsed_mark) > 0.011:
+                    raise ValueError(
+                        f"time_seconds does not match mark_text on results.csv line {line_number}"
+                    )
         else:
             time_seconds = parse_time_text(time_text)
         if not math.isfinite(time_seconds) or time_seconds <= 0:
@@ -95,11 +108,34 @@ def load_and_validate(events_path: Path, results_path: Path) -> tuple[list[dict[
             "place": place,
             "athlete_id": athlete_id,
             "athlete_name": row["athlete_name"].strip(),
-            "country": row["country"].strip().upper(),
+            "country": row.get("country", "").strip().upper(),
             "event_date": event["event_date"],
             "year": int(event["year"]),
             "time_seconds": time_seconds,
         })
+
+    field_counts: dict[tuple[str, str], int] = defaultdict(int)
+    field_places: dict[tuple[str, str], list[int]] = defaultdict(list)
+    for row in cleaned:
+        key = (row["event_id"], row["sex"])
+        field_counts[key] += 1
+        field_places[key].append(row["place"])
+
+    for event in events:
+        event_id = event["event_id"]
+        for sex, expected_field in (("M", "expected_men_finishers"), ("F", "expected_women_finishers")):
+            expected_count = event.get(expected_field, "").strip()
+            if not expected_count:
+                continue
+            expected_value = int(expected_count)
+            actual_count = field_counts.get((event_id, sex), 0)
+            if actual_count != expected_value:
+                raise ValueError(
+                    f"{event_id} {sex} field has {actual_count} results; expected {expected_value}"
+                )
+            places = sorted(field_places[(event_id, sex)])
+            if places != list(range(1, expected_value + 1)):
+                raise ValueError(f"{event_id} {sex} places are not consecutive from 1 to {expected_value}")
 
     return cleaned, events
 
@@ -151,7 +187,7 @@ def ema(history: list[float], alpha: float) -> float:
 
 
 def predict_year(scored: list[dict[str, Any]], year: int, alpha: float) -> dict[str, dict[str, Any]]:
-    """Walk forward through one year, using only earlier race results."""
+    """Predict each target-year race using only results available before its date."""
     history: dict[tuple[str, str], list[float]] = defaultdict(list)
     earlier = sorted(
         (row for row in scored if row["year"] < year),
@@ -170,17 +206,16 @@ def predict_year(scored: list[dict[str, Any]], year: int, alpha: float) -> dict[
         "ema": {"actual": [], "predicted": [], "athletes": set()},
     }
 
-    race_groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    # All races on the same date are evaluated before any results from that date
+    # are added, preventing same-day information from leaking between races.
+    by_date: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in targets:
-        race_groups[(row["event_id"], row["sex"])].append(row)
+        by_date[row["event_date"]].append(row)
 
-    ordered_races = sorted(
-        race_groups.items(),
-        key=lambda item: (item[1][0]["event_date"], item[0][0], item[0][1]),
-    )
-    for _, race_rows in ordered_races:
+    for event_date in sorted(by_date):
+        date_rows = by_date[event_date]
         pending_updates: list[tuple[tuple[str, str], float]] = []
-        for row in race_rows:
+        for row in date_rows:
             key = (row["sex"], row["athlete_id"])
             prior = history.get(key, [])
             if prior:
@@ -203,35 +238,43 @@ def predict_year(scored: list[dict[str, Any]], year: int, alpha: float) -> dict[
 
 def audit_report(scored: list[dict[str, Any]], events: list[dict[str, str]]) -> str:
     event_contexts = {(row["event_id"], row["sex"]) for row in scored}
-    athlete_ids = {row["athlete_id"] for row in scored}
-    counts: dict[str, int] = defaultdict(int)
+    event_ids_with_results = {row["event_id"] for row in scored}
+    athlete_ids = {(row["sex"], row["athlete_id"]) for row in scored}
+    counts: dict[tuple[str, str], int] = defaultdict(int)
     for row in scored:
-        counts[row["athlete_id"]] += 1
+        counts[(row["sex"], row["athlete_id"])] += 1
     repeaters = sum(count >= 2 for count in counts.values())
     repeated_3 = sum(count >= 3 for count in counts.values())
     lines = [
-        "# Initial data audit",
+        "# Data audit",
         "",
-        f"- Event editions listed: {len(events)}",
+        f"- Event editions in source registry: {len(events)}",
+        f"- Event editions with results: {len(event_ids_with_results)}",
         f"- Race fields with results: {len(event_contexts)}",
         f"- Performance rows: {len(scored)}",
-        f"- Matched athlete IDs: {len(athlete_ids)}",
-        f"- Athletes with 2+ results: {repeaters}",
-        f"- Athletes with 3+ results: {repeated_3}",
+        f"- Runner IDs after name normalization and verified alias matching: {len(athlete_ids)}",
+        f"- Runner IDs with 2+ results: {repeaters}",
+        f"- Runner IDs with 3+ results: {repeated_3}",
+        "- Field count and consecutive place checks: passed",
         "",
         "## Field sizes",
         "",
-        "| Event | Sex | Finishers |",
-        "|---|---:|---:|",
+        "| Event | Sex | Finishers | Expected |",
+        "|---|---:|---:|---:|",
     ]
     field_counts: dict[tuple[str, str], int] = defaultdict(int)
     for row in scored:
         field_counts[(row["event_id"], row["sex"])] += 1
+    event_lookup = {event["event_id"]: event for event in events}
     for (event_id, sex), count in sorted(field_counts.items()):
-        lines.append(f"| {event_id} | {sex} | {count} |")
+        expected_key = "expected_men_finishers" if sex == "M" else "expected_women_finishers"
+        expected_count = event_lookup[event_id].get(expected_key, "")
+        lines.append(f"| {event_id} | {sex} | {count} | {expected_count or 'Not listed'} |")
     lines.extend([
         "",
-        "This audit describes only the rows present in results.csv. It does not claim that a field is complete unless every official finisher has been checked against its source page.",
+        "Expected field sizes were recorded from the official final result tables. The analysis stops if a field's count or placing sequence does not match the registry.",
+        "",
+        "Runner IDs use normalized names, with a small number of name variations merged only when the official birth date and country agree. This is not a universal official athlete-ID system, so unresolved spelling variations may still split one runner into more than one ID.",
         "",
     ])
     return "\n".join(lines)
@@ -249,6 +292,7 @@ def run(results_path: Path, events_path: Path, output_dir: Path) -> None:
     results, events = load_and_validate(events_path, results_path)
     scored = add_race_relative_scores(results)
     output_dir.mkdir(parents=True, exist_ok=True)
+
     (output_dir / "data_audit.md").write_text(audit_report(scored, events), encoding="utf-8")
 
     tuning_rows: list[dict[str, Any]] = []
@@ -258,16 +302,10 @@ def run(results_path: Path, events_path: Path, output_dir: Path) -> None:
         tuning_rows.append({"alpha": alpha, **summary, "unique_athletes": len(predictions["athletes"])})
     valid_tuning = [row for row in tuning_rows if row["predictions"]]
     if not valid_tuning:
-        raise ValueError("No 2025 validation predictions. A runner needs an earlier result.")
-    best_alpha = min(
-        valid_tuning,
-        key=lambda row: (row["mae"], abs(row["alpha"] - 0.5), row["alpha"]),
-    )["alpha"]
-    write_csv(
-        output_dir / "alpha_tuning_2025.csv",
-        tuning_rows,
-        ["alpha", "predictions", "unique_athletes", "mae", "rmse", "mean_error"],
-    )
+        raise ValueError("No 2025 validation predictions. At least one earlier result is required for a runner.")
+    best_alpha = min(valid_tuning, key=lambda row: (row["mae"], abs(row["alpha"] - 0.5), row["alpha"]))["alpha"]
+    write_csv(output_dir / "alpha_tuning_2025.csv", tuning_rows,
+              ["alpha", "predictions", "unique_athletes", "mae", "rmse", "mean_error"])
 
     metric_rows: list[dict[str, Any]] = []
     for year in (2025, 2026):
@@ -281,11 +319,8 @@ def run(results_path: Path, events_path: Path, output_dir: Path) -> None:
                 **summary,
                 "unique_athletes": len(values["athletes"]),
             })
-    write_csv(
-        output_dir / "model_metrics.csv",
-        metric_rows,
-        ["year", "model", "alpha", "predictions", "unique_athletes", "mae", "rmse", "mean_error"],
-    )
+    write_csv(output_dir / "model_metrics.csv", metric_rows,
+              ["year", "model", "alpha", "predictions", "unique_athletes", "mae", "rmse", "mean_error"])
     print(f"Audit and evaluation outputs written to {output_dir}")
     print(f"EMA alpha selected using 2025 predictions: {best_alpha}")
 
